@@ -1,0 +1,53 @@
+﻿<Window x:Class="TP2Remise.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TP2Remise.Views"
+        xmlns:vm="clr-namespace:TP2Remise.ViewModels"
+        mc:Ignorable="d"
+        Title="Détecteur de langue" Height="520" Width="1060" WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Configuration" Command="{Binding OpenConfigCommand}" />
+            <MenuItem Header="Statut jeton" Command="{Binding OpenStatusCommand}" />
+        </Menu>
+
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="450" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Entrez le texte pour lequel vous voulez détecter la langue :" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True" AcceptsTab="True" VerticalScrollBarVisibility="Auto"
+                         Height="360" />
+                <Button Content="Détecter" Height="36" Margin="0,10,0,0"
+                        Command="{Binding DetectCommand}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Résultat de la détection :" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Detections}" SelectedItem="{Binding SelectedDetection}"
+                          DisplayMemberPath="LanguageName" Height="26" />
+                <UniformGrid Columns="2" Margin="0,14,0,0">
+                    <TextBlock Text="Langue :" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding SelectedDetection.LanguageName}"/>
+
+                    <TextBlock Text="Confiance :" Margin="0,8,8,0"/>
+                    <TextBlock Text="{Binding SelectedDetection.Confidence}"/>
+
+                    <TextBlock Text="Est fiable :" Margin="0,8,8,0"/>
+                    <TextBlock Text="{Binding SelectedDetection.IsReliable, Converter={StaticResource BoolToOuiNonConverter}}"/>
+                </UniformGrid>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

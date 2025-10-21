@@ -1,0 +1,9 @@
+﻿<Application x:Class="TP2Remise.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="clr-namespace:TP2Remise.Helpers"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <h:BoolToOuiNonConverter x:Key="BoolToOuiNonConverter"/>
+    </Application.Resources>
+</Application>
